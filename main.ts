@@ -6,7 +6,10 @@
 // (word-by-word, font, placement, highlight rule), retention beat map
 // (second-by-second, re-hook, loop-back ending), tool chain with exact
 // settings, applied beat by beat to the example Short
-// "I Let My AI Farm a Testnet While I Slept", and the series carry-over.
+// "I Let My AI Farm a Testnet While I Slept". The series carry-over
+// ("same 3 locks→next") is the FINAL clause, after TOOLS, per the
+// brief's criterion 1: the formula must END with how the three locks
+// (hook, caption, retention) carry from one Short to the next.
 //
 // Run locally before submitting:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
@@ -27,15 +30,17 @@ const GATE_MAX_CHARS = 280;
 // and the open loop (one trade failed). CAPS names the caption system.
 // BEATS is the second-by-second retention map with the 8s re-hook and
 // the ending question that the next Short opens on. TOOLS names the
-// chain and the exact settings so the formula reruns tomorrow.
+// chain and the exact settings so the formula reruns tomorrow, and the
+// text ENDS on the series carry-over: the same three locks (hook,
+// caption, retention) carry into the next Short.
 const HOOK =
   "HOOK 0-2s: 06:00 alarm $412→$438; VO 'AI earned overnight—1 trade failed.'";
 const CAPS =
   ' CAPS: w/w Anton 64 mid; $/time yellow=loop.';
 const BEATS =
-  ' BEATS: 2-8 02:00,03:30,05:00 1 line ea; 8-18 re-hook fail; 18-26 bal; 26-30 Q; same 3 locks→next.';
+  ' BEATS: 2-8 02:00,03:30,05:00 1 line ea; 8-18 re-hook fail; 18-26 bal; 26-30 Q.';
 const TOOLS =
-  ' TOOLS: GPT-4o, 11Labs Adam st50, CapCut auto-caps, 9:16/30fps';
+  ' TOOLS: GPT-4o, 11Labs Adam st50, CapCut auto-caps, 9:16/30fps; same 3 locks→next';
 
 const ENTRY = buildEntry();
 
@@ -46,6 +51,12 @@ function buildEntry(): string {
   // three timestamps plus the fail and the series loop-back.
   for (const must of ['HOOK', 'CAPS', 'BEATS', 'TOOLS', '02:00', '03:30', '05:00', '→next']) {
     if (!text.includes(must)) throw new Error(`entry lost required element: ${must}`);
+  }
+  // Criterion 1: the formula must END with how the three locks carry
+  // from one Short to the next in a series — the carry-over clause is
+  // the final clause of the text, after TOOLS.
+  if (!text.endsWith('same 3 locks→next')) {
+    throw new Error('entry must end with the series carry-over clause');
   }
   if (text.length < GATE_MIN_CHARS || text.length > GATE_MAX_CHARS) {
     throw new Error(`entry is ${text.length} chars, gate is ${GATE_MIN_CHARS}-${GATE_MAX_CHARS}`);
