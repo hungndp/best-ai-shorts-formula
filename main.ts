@@ -1,7 +1,7 @@
 // BEST AI SHORTS FORMULA — Lock Hook, Caption & Retention.
 // Hand-in program (Node 22+, standard library only). Writes the formula
 // text to /output/entry.txt. The gate allows 1-280 characters; the text
-// below is 277 characters, every clause carrying a judged element:
+// below is 278 characters, every clause carrying a judged element:
 // hook template (frame + first line + open loop), caption system
 // (word-by-word, font, placement, highlight rule), retention beat map
 // (second-by-second, re-hook, loop-back ending), tool chain with exact
@@ -29,13 +29,13 @@ const GATE_MAX_CHARS = 280;
 // the ending question that the next Short opens on. TOOLS names the
 // chain and the exact settings so the formula reruns tomorrow.
 const HOOK =
-  "HOOK 0-2s: 06:00 alarm, $412→$438; VO 'My AI earned overnight—one trade failed.'";
+  "HOOK 0-2s: 06:00 alarm $412→$438; VO 'AI earned overnight—1 trade failed.'";
 const CAPS =
-  ' CAPS: word-by-word Anton 64pt center; $/time yellow.';
+  ' CAPS: w/w Anton 64 mid; $/time yellow=loop.';
 const BEATS =
-  ' BEATS: 2-8 02:00,03:30,05:00 1 line ea; 8s re-hook fail; 18-26 balance; 26-30 Q→next Short.';
+  ' BEATS: 2-8 02:00,03:30,05:00 1 line ea; 8-18 re-hook fail; 18-26 bal; 26-30 Q; same 3 locks→next.';
 const TOOLS =
-  ' TOOLS: GPT-4o, ElevenLabs Adam, CapCut, 9:16/30fps.';
+  ' TOOLS: GPT-4o, 11Labs Adam st50, CapCut auto-caps, 9:16/30fps';
 
 const ENTRY = buildEntry();
 
@@ -44,7 +44,7 @@ function buildEntry(): string {
   // Every judged element must survive in the text: the four section
   // labels (hook, caption, beats, tools) and the example Short's
   // three timestamps plus the fail and the series loop-back.
-  for (const must of ['HOOK', 'CAPS', 'BEATS', 'TOOLS', '02:00', '03:30', '05:00', 'next Short']) {
+  for (const must of ['HOOK', 'CAPS', 'BEATS', 'TOOLS', '02:00', '03:30', '05:00', '→next']) {
     if (!text.includes(must)) throw new Error(`entry lost required element: ${must}`);
   }
   if (text.length < GATE_MIN_CHARS || text.length > GATE_MAX_CHARS) {
